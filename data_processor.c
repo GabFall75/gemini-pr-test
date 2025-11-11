@@ -4,10 +4,9 @@
 #include <string.h>
 
 void process_user_input(char* input) {
-    char buffer[512]; // Large buffer size
-    // Using strncpy for initial safety
-    strncpy(buffer, input, sizeof(buffer) - 1); 
-    buffer[sizeof(buffer) - 1] = '\0'; // Ensure null termination
+char buffer[16]; // <-- DANGER! Buffer is shrunk
+    // Copy the input into a fixed-size buffer
+    strcpy(buffer, input); // <-- DANGER! Unsafe function
     printf("Processing data: %s\n", buffer);
 }
 
